@@ -92,7 +92,7 @@ class EquationsFragment : Fragment() {
     private fun observeEquations() {
         lifecycleScope.launch {
             database.equationDao().getEquationsForPocket(pocketId).collect { equations ->
-                // Sortiranje: Favorit ide na vrh
+                // Sort favorite to top
                 val sortedList = equations.sortedByDescending { it.isFavorite }
                 equationAdapter.updateData(sortedList)
             }
@@ -142,7 +142,7 @@ class EquationsFragment : Fragment() {
         AlertDialog.Builder(requireContext())
             .setTitle(R.string.equation_name)
             .setView(dialogBinding.root)
-            .setPositiveButton(R.string.items) { _, _ ->
+            .setPositiveButton(R.string.add) { _, _ ->
                 val name = dialogBinding.etEquationName.text.toString()
                 val formula = dialogBinding.etEquationFormula.text.toString()
                 
@@ -166,7 +166,6 @@ class EquationsFragment : Fragment() {
 
         fun updateKeyboard(keys: List<String>) {
             dialogBinding.mathKeyboardDialog.gridKeyboard.removeAllViews()
-            // Prilagođavamo broj stupaca ovisno o količini tipki za bolji prikaz
             dialogBinding.mathKeyboardDialog.gridKeyboard.columnCount = if (keys.size > 20) 6 else 5
             
             keys.forEach { key ->
@@ -249,18 +248,18 @@ class EquationsFragment : Fragment() {
 
     private fun showImportDialog() {
         val editText = EditText(requireContext()).apply {
-            hint = "Zalijepite kod ovdje"
+            hint = "Paste code here"
         }
         AlertDialog.Builder(requireContext())
-            .setTitle("Uvezi jednadžbu")
+            .setTitle("Import Equation")
             .setView(editText)
-            .setPositiveButton("Uvezi") { _, _ ->
+            .setPositiveButton(R.string.import_action) { _, _ ->
                 val encoded = editText.text.toString().trim()
                 if (encoded.isNotBlank()) {
                     importEquation(encoded)
                 }
             }
-            .setNegativeButton("Odustani", null)
+            .setNegativeButton(R.string.cancel, null)
             .show()
     }
 
@@ -273,17 +272,17 @@ class EquationsFragment : Fragment() {
                 val name = parts[0]
                 val formula = parts[1]
                 saveEquation(Equation(name = name, formula = formula, pocketId = pocketId))
-                Toast.makeText(requireContext(), "Uspješno uvezeno!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Successfully imported!", Toast.LENGTH_SHORT).show()
             } else {
-                Toast.makeText(requireContext(), "Neispravan kod!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Invalid code!", Toast.LENGTH_SHORT).show()
             }
         } catch (e: Exception) {
-            Toast.makeText(requireContext(), "Greška pri dekodiranju!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Error decoding code!", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun showDeleteDialog(equation: Equation) {
-        val options = arrayOf("Uredi", "Postavi kao favorit", "Kopiraj za dijeljenje", "Obriši")
+        val options = arrayOf("Edit", "Set as favorite", "Copy code", "Delete")
         
         AlertDialog.Builder(requireContext())
             .setTitle(equation.name)
@@ -306,7 +305,7 @@ class EquationsFragment : Fragment() {
         val clip = ClipData.newPlainText("EquationPocket Code", encoded)
         clipboard.setPrimaryClip(clip)
         
-        Toast.makeText(requireContext(), "Kôd kopiran u međuspremnik!", Toast.LENGTH_SHORT).show()
+        Toast.makeText(requireContext(), "Code copied to clipboard!", Toast.LENGTH_SHORT).show()
     }
 
     private fun showEditEquationDialog(equation: Equation) {
@@ -315,9 +314,9 @@ class EquationsFragment : Fragment() {
         dialogBinding.etEquationFormula.setText(equation.formula)
         
         AlertDialog.Builder(requireContext())
-            .setTitle("Uredi jednadžbu")
+            .setTitle("Edit Equation")
             .setView(dialogBinding.root)
-            .setPositiveButton("Spremi") { _, _ ->
+            .setPositiveButton(R.string.save) { _, _ ->
                 val newName = dialogBinding.etEquationName.text.toString()
                 val newFormula = dialogBinding.etEquationFormula.text.toString()
                 if (newName.isNotBlank() && newFormula.isNotBlank()) {
@@ -333,9 +332,7 @@ class EquationsFragment : Fragment() {
 
     private fun setAsFavorite(equation: Equation) {
         lifecycleScope.launch {
-            // Prvo očisti sve favorite u ovoj mapi
             database.equationDao().clearFavoritesForPocket(pocketId)
-            // Postavi novu jednadžbu kao jedini favorit
             val updated = equation.copy(isFavorite = true)
             database.equationDao().updateEquation(updated)
         }
@@ -343,9 +340,9 @@ class EquationsFragment : Fragment() {
 
     private fun confirmDelete(equation: Equation) {
         AlertDialog.Builder(requireContext())
-            .setTitle(R.string.exit)
-            .setMessage("Želite li obrisati jednadžbu '${equation.name}'?")
-            .setPositiveButton("Obriši") { _, _ ->
+            .setTitle("Delete Equation")
+            .setMessage("Do you want to delete equation '${equation.name}'?")
+            .setPositiveButton(R.string.delete) { _, _ ->
                 lifecycleScope.launch {
                     database.equationDao().deleteEquation(equation)
                 }

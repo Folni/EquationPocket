@@ -14,7 +14,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Šalabahter za unos jednadžbi"
+            android:text="Equation Input Cheat Sheet"
             android:textSize="22sp"
             android:textStyle="bold"
             android:layout_marginBottom="16dp"/>
@@ -31,14 +31,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
                 <TextView
-                    android:text="Osnovne operacije"
+                    android:text="Basic Operations"
                     android:textStyle="bold"
                     android:textColor="@color/teal_700"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
                 <TextView
                     android:layout_marginTop="4dp"
-                    android:text="• Zbrajanje: a + b\n• Oduzimanje: a - b\n• Množenje: a * b\n• Dijeljenje: a / b\n• Potencija: a ^ 2\n• Korijen: sqrt(x)"
+                    android:text="• Addition: a + b\n• Subtraction: a - b\n• Multiplication: a * b\n• Division: a / b\n• Exponentiation: a ^ 2\n• Square Root: sqrt(x)"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
             </LinearLayout>
@@ -56,14 +56,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
                 <TextView
-                    android:text="Napredne funkcije"
+                    android:text="Advanced Functions"
                     android:textStyle="bold"
                     android:textColor="@color/teal_700"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
                 <TextView
                     android:layout_marginTop="4dp"
-                    android:text="• Derivacija: D(f(x), x)\n• Integral: Integrate(f(x), x)\n• Limes: Limit(f(x), x, 0)\n• Suma: Sum(f(k), {k, 1, n})"
+                    android:text="• Derivative: D(f(x), x)\n• Integral: Integrate(f(x), x)\n• Limit: Limit(f(x), x, 0)\n• Summation: Sum(f(k), {k, 1, n})"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
             </LinearLayout>
@@ -81,14 +81,14 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
                 <TextView
-                    android:text="Važna pravila"
+                    android:text="Important Rules"
                     android:textStyle="bold"
                     android:textColor="@color/teal_700"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
                 <TextView
                     android:layout_marginTop="4dp"
-                    android:text="1. Koristite '=' za jednadžbe (npr. a + b = c).\n2. Za rješavanje nepoznanice, ostavite polje te varijable prazno u Solveru.\n3. Engine razlikuje velika i mala slova (Case Sensitive)."
+                    android:text="1. Use '=' for equations (e.g. a + b = c).\n2. To solve for an unknown, leave that variable field blank in the Solver.\n3. The engine is case-sensitive."
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
             </LinearLayout>

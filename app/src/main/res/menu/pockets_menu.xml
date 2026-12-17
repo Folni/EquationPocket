@@ -4,6 +4,6 @@
     <item
         android:id="@+id/miImportPocket"
         android:icon="@android:drawable/ic_menu_add"
-        android:title="Uvezi mapu"
+        android:title="Import Folder"
         app:showAsAction="ifRoom" />
 </menu>

@@ -28,12 +28,6 @@
         tools:layout="@layout/fragment_help"/>
 
     <fragment
-        android:id="@+id/menuTutorial"
-        android:label="@string/tutorial"
-        android:name="hr.algebra.equationpocket.fragment.TutorialFragment"
-        tools:layout="@layout/fragment_tutorial_trigger"/>
-
-    <fragment
         android:id="@+id/equationsFragment"
         android:name="hr.algebra.equationpocket.fragment.EquationsFragment"
         android:label="{pocketName}">
@@ -54,7 +48,7 @@
     <fragment
         android:id="@+id/cameraFragment"
         android:name="hr.algebra.equationpocket.fragment.CameraFragment"
-        android:label="Skeniranje" />
+        android:label="Scanning" />
 
     <fragment
         android:id="@+id/solverFragment"
@@ -71,7 +65,7 @@
     <fragment
         android:id="@+id/historyFragment"
         android:name="hr.algebra.equationpocket.fragment.HistoryFragment"
-        android:label="Povijest">
+        android:label="History">
         <action
             android:id="@+id/action_history_to_graph"
             app:destination="@id/graphFragment" />
@@ -80,7 +74,7 @@
     <fragment
         android:id="@+id/graphFragment"
         android:name="hr.algebra.equationpocket.fragment.GraphFragment"
-        android:label="Graf">
+        android:label="Graph">
         <argument
             android:name="history"
             app:argType="hr.algebra.equationpocket.model.HistoryEntry[]" />

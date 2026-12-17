@@ -25,7 +25,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:text="Vaš digitalni repozitorij jednadžbi"
+            android:text="Your digital equation repository"
             android:textColor="#757575"
             android:textSize="16sp" />
 
@@ -46,19 +46,11 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:lineSpacingExtra="4dp"
-                    android:text="EquationPocket je napredna Android aplikacija dizajnirana za studente, profesore i stručnjake u STEM područjima (fizika, kemija, matematika). \n\nAplikacija omogućuje:\n\n• Organizaciju jednadžbi u prilagođene mape (Pockets).\n• Napredno rješavanje formula pomoću Symja CAS engine-a.\n• Podršku za derivacije, integrale, limese i sume.\n• Dinamičko prepoznavanje varijabli i automatski izračun nepoznanica.\n• Specijaliziranu znanstvenu tastaturu za brz unos simbola."
+                    android:text="EquationPocket is an advanced Android application designed for students, educators, and professionals in STEM fields (physics, chemistry, mathematics).\n\nFeatures include:\n\n• Organizing equations into customizable folders (Pockets).\n• Advanced formula solving powered by the Symja CAS engine.\n• Support for derivatives, integrals, limits, and summations.\n• Dynamic variable recognition and automatic calculation of unknowns.\n• Specialized scientific keyboard for rapid symbol input."
                     android:textSize="16sp" />
 
             </LinearLayout>
         </androidx.cardview.widget.CardView>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="32dp"
-            android:text="Izradio: Filip"
-            android:textColor="#757575"
-            android:textSize="14sp" />
 
     </LinearLayout>
 </ScrollView>

@@ -37,7 +37,7 @@ class CameraFragment : Fragment() {
         if (isGranted) {
             startCamera()
         } else {
-            Toast.makeText(requireContext(), "Dozvola za kameru je nužna!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Camera permission is required!", Toast.LENGTH_SHORT).show()
             findNavController().popBackStack()
         }
     }
@@ -68,7 +68,7 @@ class CameraFragment : Fragment() {
                 parentFragmentManager.setFragmentResult("camera_result", bundle)
                 findNavController().popBackStack()
             } else {
-                Toast.makeText(requireContext(), "Ništa nije detektirano!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Nothing detected!", Toast.LENGTH_SHORT).show()
             }
         }
 
@@ -107,11 +107,9 @@ class CameraFragment : Fragment() {
                 )
                 cameraControl = camera.cameraControl
                 
-                // Pinch to zoom podrška
                 binding.previewView.setOnTouchListener { _, event ->
-                    // Jednostavan zoom na tap za demo
                     if (event.action == android.view.MotionEvent.ACTION_DOWN) {
-                        cameraControl?.setLinearZoom(0.5f) // Zoom na 50%
+                        cameraControl?.setLinearZoom(0.5f)
                     }
                     true
                 }
@@ -132,14 +130,9 @@ class CameraFragment : Fragment() {
 
             recognizer.process(image)
                 .addOnSuccessListener { visionText ->
-                    // ML Kit koordinate su u koordinatnom sustavu rotirane slike
-                    // Za portretni mod (90 deg), X slike je zapravo Y na ekranu.
                     val width = imageProxy.width.toFloat()
                     val height = imageProxy.height.toFloat()
 
-                    // ROI kalibracija (za 90 deg rotaciju) - KORIGIRANO
-                    // Ako čita IZNAD okvira, moramo SMANJITI X vrijednosti u memoriji slike
-                    // (jer u 90 deg rotaciji veći X u slici znači manji Y na ekranu)
                     val roiMinX = width * 0.25f
                     val roiMaxX = width * 0.55f
                     val roiMinY = height * 0.20f
@@ -158,10 +151,9 @@ class CameraFragment : Fragment() {
                         .maxByOrNull { it.length } ?: ""
                     
                     if (result.isNotBlank()) {
-                        // Poboljšani post-processing za matematiku
                         detectedFormula = result
-                            .replace(Regex("([a-zA-Z])2"), "$1^2") // x2 -> x^2
-                            .replace(Regex("([a-zA-Z])3"), "$1^3") // x3 -> x^3
+                            .replace(Regex("([a-zA-Z])2"), "$1^2")
+                            .replace(Regex("([a-zA-Z])3"), "$1^3")
                             .replace("²", "^2")
                             .replace("³", "^3")
                             .replace("=", " = ")

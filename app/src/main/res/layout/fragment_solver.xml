@@ -32,7 +32,7 @@
                 android:textStyle="bold"
                 tools:text="m * a = F" />
 
-            <!-- Dinamički dodana polja će ići ovdje -->
+            <!-- Dynamic variable fields go here -->
 
             <LinearLayout
                 android:id="@+id/layoutButtons"
@@ -47,7 +47,7 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:text="Izračunaj" />
+                    android:text="Calculate" />
 
                 <Button
                     android:id="@+id/btnDecimalToggle"
@@ -78,7 +78,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
                 android:layout_marginTop="8dp"
-                android:text="Prikaži povijest"
+                android:text="Show History"
                 android:visibility="gone" />
 
         </LinearLayout>

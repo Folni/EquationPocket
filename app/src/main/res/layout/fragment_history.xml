@@ -10,7 +10,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Povijest izračuna"
+        android:text="Calculation History"
         android:textColor="#212121"
         android:textSize="20sp"
         android:textStyle="bold"
@@ -27,7 +27,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"
-        android:text="Iscrtaj graf"
+        android:text="Plot Graph"
         android:visibility="gone"
         tools:visibility="visible" />
 

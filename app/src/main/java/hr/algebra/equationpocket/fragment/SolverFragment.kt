@@ -56,7 +56,7 @@ class SolverFragment : Fragment() {
         setupVariableFields(formula)
         setupKeyboard()
         
-        // Sakrivamo zeleni gumb za izračun na tastaturi jer imamo ljubičasti gumb na ekranu
+        // Hide on-keyboard green calculate button since screen has action button
         binding.mathKeyboard.btnKeyboardCalculate.visibility = View.GONE
         
         binding.btnCalculate.setOnClickListener {
@@ -93,7 +93,7 @@ class SolverFragment : Fragment() {
             .distinct()
             .filter { it.isNotEmpty() && !reservedWords.contains(it.lowercase()) }
 
-        // Dinamički računamo što treba maknuti (sve između naslova i gumba)
+        // Dynamically compute views to remove (everything between formula title and buttons)
         val startIndex = binding.containerVariables.indexOfChild(binding.tvFormulaDisplay) + 1
         val endIndex = binding.containerVariables.indexOfChild(binding.layoutButtons)
         if (endIndex > startIndex) {
@@ -117,7 +117,7 @@ class SolverFragment : Fragment() {
                 text = "$varName ="
                 textSize = 18f
                 layoutParams = LinearLayout.LayoutParams(
-                    (60 * resources.displayMetrics.density).toInt(), // Fiksna širina za poravnanje
+                    (60 * resources.displayMetrics.density).toInt(),
                     LinearLayout.LayoutParams.WRAP_CONTENT
                 )
             }
@@ -157,7 +157,7 @@ class SolverFragment : Fragment() {
                 val button = Button(requireContext()).apply {
                     text = displayKey
                     if (key == "CAPS" && isCapsLock) {
-                        setBackgroundColor(android.graphics.Color.parseColor("#3700B3")) // Tamno ljubičasta za aktivno stanje
+                        setBackgroundColor(android.graphics.Color.parseColor("#3700B3"))
                         setTextColor(android.graphics.Color.WHITE)
                     }
                     setOnClickListener {
@@ -208,7 +208,6 @@ class SolverFragment : Fragment() {
         } else if (key != "=") {
             focusedView.text.insert(focusedView.selectionStart, key)
         } else {
-            // Ako je pritisnut "=", on u Solveru pokreće izračun
             val formula = arguments?.getString("formula") ?: "m * a = F"
             calculateResult(formula)
         }
@@ -225,15 +224,14 @@ class SolverFragment : Fragment() {
                     val value = field.text.toString()
                     if (value.isBlank()) {
                         if (unknownVar != null) {
-                            showResult("Greška: Dozvoljena je samo jedna nepoznanica!")
+                            showResult("Error: Only one unknown variable is allowed!")
                             return@launch
                         }
                         unknownVar = name
                     } else {
-                        // Dopušten unos brojeva, znanstvenog zapisa (10^23) i matematičkih operatora
                         val validMathPattern = Regex("^[0-9.\\+\\-\\*/\\^\\(\\)\\sE]+$")
                         if (!value.matches(validMathPattern) && !value.contains(Regex("[a-zA-ZΔα-ωΑ-Ω]"))) {
-                            showResult("Greška: Neispravan unos za '$name'!")
+                            showResult("Error: Invalid input for '$name'!")
                             return@launch
                         }
                         inputsMap[name] = value
@@ -241,13 +239,11 @@ class SolverFragment : Fragment() {
                     }
                 }
 
-                // Logika resetiranja povijesti
                 if (unknownVar != currentUnknownVar) {
                     calculationHistory.clear()
                     currentUnknownVar = unknownVar
                 }
 
-                // Provjera koriste li ulazni podaci znanstveni zapis
                 val anyScientificInput = variableFields.values.any { 
                     it.text.toString().contains("10^") || it.text.toString().contains("E") 
                 }
@@ -258,7 +254,7 @@ class SolverFragment : Fragment() {
                 } else {
                     val parts = expressionToSolve.split("=")
                     if (parts.size != 2) {
-                        showResult("Greška: Jednadžba mora imati znak '='!")
+                        showResult("Error: Equation must contain '='!")
                         return@launch
                     }
                     val solveExpr = "Solve(${parts[0]} == ${parts[1]}, $unknownVar)"
@@ -273,27 +269,24 @@ class SolverFragment : Fragment() {
                     resultString.contains("ComplexInfinity") || 
                     resultString.contains("Infinity") ||
                     resultString.contains("Solve(") -> {
-                        showResult("Matematička greška (nedefinirano rješenje)!")
+                        showResult("Mathematical error (undefined solution)!")
                     }
                     resultString == "{}" || resultString == "None" -> {
-                        showResult("Nema rješenja u realnom skupu brojeva.")
+                        showResult("No real solution found.")
                     }
                     else -> {
                         lastRawResult = resultString
                         isDecimalView = false
                         
-                        // Ako je ulaz znanstveni ili je broj jako velik/mali, automatski prikaži u znanstvenom zapisu
                         if (anyScientificInput) {
                             val valueOnly = if (resultString.contains("->")) {
                                 resultString.substringAfter("->").replace("}", "").trim()
                             } else {
                                 resultString
                             }
-                            // Provjeravamo je li rezultat broj prije konverzije
                             if (valueOnly.toDoubleOrNull() != null || valueOnly.contains("*10^")) {
                                 @Suppress("DEPRECATION")
                                 val decimalExpr = mathEvaluator.evaluate("N($valueOnly, 6)")
-                                // Popravljeno: spremamo rezultat bez naziva varijable da formatDisplayResult ne napravi dupli ispis
                                 lastRawResult = decimalExpr.toString()
                                 isDecimalView = true
                             } else {
@@ -305,7 +298,6 @@ class SolverFragment : Fragment() {
 
                         val displayResult = formatDisplayResult(lastRawResult!!, unknownVar)
                         
-                        // Spremanje u povijest (ovdje koristimo već formatirani displayResult za konzistentnost)
                         if (unknownVar != null) {
                             val inputsString = inputsMap.entries.joinToString(", ") { "${it.key}=${it.value}" }
                             calculationHistory.add(0, HistoryEntry(inputsString, displayResult, unknownVar))
@@ -316,8 +308,8 @@ class SolverFragment : Fragment() {
                 }
             } catch (e: Exception) {
                 val errorMsg = when {
-                    e.message?.contains("Syntax") == true -> "Greška u sintaksi jednadžbe!"
-                    else -> "Greška: ${e.localizedMessage}"
+                    e.message?.contains("Syntax") == true -> "Syntax error in equation!"
+                    else -> "Error: ${e.localizedMessage}"
                 }
                 showResult(errorMsg)
             }
@@ -360,7 +352,6 @@ class SolverFragment : Fragment() {
                 val unknownVar = variableFields.filter { it.value.text.isBlank() }.keys.firstOrNull()
                 val displayText = if (unknownVar != null) "$unknownVar = $finalValue" else finalValue
                 
-                // Ažuriraj i povijest ako postoji zadnji izračun za tu varijablu
                 if (calculationHistory.isNotEmpty() && calculationHistory[0].unknownVar == unknownVar) {
                     calculationHistory[0] = calculationHistory[0].copy(result = displayText)
                 }

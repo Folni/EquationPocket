@@ -42,7 +42,7 @@ class GraphFragment : Fragment() {
     }
 
     private fun setupGraph(history: List<HistoryEntry>, xAxisVar: String, useLogScale: Boolean) {
-        val startTime = System.currentTimeMillis() // Početak mjerenja
+        val startTime = System.currentTimeMillis()
         val entries = mutableListOf<Entry>()
         
         history.forEach { item ->
@@ -51,8 +51,6 @@ class GraphFragment : Fragment() {
             
             if (xVal != null && yVal != null) {
                 if (useLogScale) {
-                    // Logaritamska transformacija: prikazujemo log10(val)
-                    // Napomena: log je definiran samo za pozitivne brojeve
                     if (xVal > 0 && yVal > 0) {
                         entries.add(Entry(log10(xVal).toFloat(), log10(yVal).toFloat()))
                     }
@@ -64,7 +62,7 @@ class GraphFragment : Fragment() {
         
         entries.sortBy { it.x }
 
-        val dataSet = LineDataSet(entries, "Rezultat po varijabli $xAxisVar").apply {
+        val dataSet = LineDataSet(entries, "Result by variable $xAxisVar").apply {
             mode = LineDataSet.Mode.CUBIC_BEZIER
             cubicIntensity = 0.2f
             color = Color.parseColor("#4472C4")
@@ -91,7 +89,6 @@ class GraphFragment : Fragment() {
             val scientificFormatter = object : ValueFormatter() {
                 override fun getFormattedValue(value: Float): String {
                     return if (useLogScale) {
-                        // Pretvaramo log natrag u potenciju za prikaz (npr. 2 -> 10^2)
                         "10^${value.toInt()}"
                     } else if (value >= 10000 || (value > 0 && value < 0.01)) {
                         String.format("%.1E", value).replace("E+0", "E").replace("E+", "E")
@@ -132,7 +129,7 @@ class GraphFragment : Fragment() {
             invalidate()
             
             val duration = System.currentTimeMillis() - startTime
-            Log.d("Performance", "Vrijeme iscrtavanja grafa: $duration ms")
+            Log.d("Performance", "Graph render time: $duration ms")
         }
     }
 
@@ -142,7 +139,6 @@ class GraphFragment : Fragment() {
     }
 
     private fun parseSymjaValue(value: String): Float? {
-        // Podrška za Symja format: 5.*10^10, 1.2E5, 500
         return try {
             if (value.contains("*10^")) {
                 val parts = value.split("*10^")

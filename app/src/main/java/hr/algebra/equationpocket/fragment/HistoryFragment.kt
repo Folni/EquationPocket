@@ -49,7 +49,6 @@ class HistoryFragment : Fragment() {
     private fun showGraphConfigDialog(history: ArrayList<HistoryEntry>) {
         val dialogBinding = DialogGraphConfigBinding.inflate(layoutInflater)
         
-        // Ekstrahiramo nazive varijabli iz prve stavke povijesti (npr. "m=10, a=5")
         val firstEntryInputs = history.firstOrNull()?.inputs ?: ""
         val variables = firstEntryInputs.split(", ").map { it.substringBefore("=") }
         
@@ -58,9 +57,9 @@ class HistoryFragment : Fragment() {
         dialogBinding.spinnerXAxis.adapter = adapter
 
         AlertDialog.Builder(requireContext())
-            .setTitle("Konfiguracija grafa")
+            .setTitle("Graph Configuration")
             .setView(dialogBinding.root)
-            .setPositiveButton("Iscrtaj") { _, _ ->
+            .setPositiveButton("Plot") { _, _ ->
                 val selectedVar = dialogBinding.spinnerXAxis.selectedItem.toString()
                 val useLogScale = dialogBinding.switchLogScale.isChecked
                 val bundle = Bundle().apply {
@@ -70,7 +69,7 @@ class HistoryFragment : Fragment() {
                 }
                 findNavController().navigate(R.id.action_history_to_graph, bundle)
             }
-            .setNegativeButton("Odustani", null)
+            .setNegativeButton(R.string.cancel, null)
             .show()
     }
 

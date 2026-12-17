@@ -8,7 +8,7 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Odaberite varijablu za X-os:"
+        android:text="Select X-axis variable:"
         android:textColor="#212121"
         android:textSize="16sp"
         android:textStyle="bold" />
@@ -24,7 +24,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:text="Postavke prikaza:"
+        android:text="Display settings:"
         android:textColor="#212121"
         android:textSize="16sp"
         android:textStyle="bold" />
@@ -34,13 +34,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
-        android:text="Koristi logaritamsku skalu" />
+        android:text="Use logarithmic scale" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
-        android:text="Napomena: Y-os je uvijek rezultat izračuna."
+        android:text="Note: Y-axis is always the calculated result."
         android:textColor="#757575"
         android:textSize="14sp"
         android:textStyle="italic" />

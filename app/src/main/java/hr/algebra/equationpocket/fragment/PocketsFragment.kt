@@ -22,10 +22,8 @@ import hr.algebra.equationpocket.R
 import hr.algebra.equationpocket.adapter.PocketAdapter
 import hr.algebra.equationpocket.dao.AppDatabase
 import hr.algebra.equationpocket.databinding.FragmentPocketsBinding
-import hr.algebra.equationpocket.databinding.DialogTutorialBinding
 import hr.algebra.equationpocket.model.Equation
 import hr.algebra.equationpocket.model.Pocket
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 class PocketsFragment : Fragment() {
@@ -54,51 +52,6 @@ class PocketsFragment : Fragment() {
         setupRecyclerView()
         observePockets()
         setupListeners()
-        checkShowTutorial()
-    }
-
-    private fun checkShowTutorial() {
-        lifecycleScope.launch {
-            val pockets = database.equationDao().getAllPockets().first()
-            if (pockets.isEmpty()) {
-                showTutorialDialog()
-            }
-        }
-    }
-
-    private fun showTutorialDialog() {
-        val dialogBinding = DialogTutorialBinding.inflate(layoutInflater)
-        val tutorialImages = listOf(R.drawable.tutorial_1, R.drawable.tutorial_2, R.drawable.tutorial_3)
-        var currentStep = 0
-
-        val dialog = AlertDialog.Builder(requireContext())
-            .setView(dialogBinding.root)
-            .setCancelable(false)
-            .create()
-
-        fun updateUI() {
-            dialogBinding.ivTutorial.setImageResource(tutorialImages[currentStep])
-            dialogBinding.btnTutorialPrev.visibility = if (currentStep == 0) View.INVISIBLE else View.VISIBLE
-            dialogBinding.btnTutorialNext.text = if (currentStep == tutorialImages.size - 1) "Završi" else "Dalje"
-        }
-
-        dialogBinding.btnTutorialNext.setOnClickListener {
-            if (currentStep < tutorialImages.size - 1) {
-                currentStep++
-                updateUI()
-            } else {
-                dialog.dismiss()
-            }
-        }
-
-        dialogBinding.btnTutorialPrev.setOnClickListener {
-            if (currentStep > 0) {
-                currentStep--
-                updateUI()
-            }
-        }
-
-        dialog.show()
     }
 
     override fun onCreateOptionsMenu(menu: Menu, inflater: MenuInflater) {
@@ -152,33 +105,33 @@ class PocketsFragment : Fragment() {
     private fun showAddPocketDialog() {
         val editText = EditText(requireContext())
         AlertDialog.Builder(requireContext())
-            .setTitle("Nova mapa")
-            .setMessage("Unesite naziv mape (npr. Fizika 1):")
+            .setTitle("New Folder")
+            .setMessage("Enter folder name (e.g. Physics 1):")
             .setView(editText)
-            .setPositiveButton("Dodaj") { _, _ ->
+            .setPositiveButton(R.string.add) { _, _ ->
                 val name = editText.text.toString()
                 if (name.isNotBlank()) {
                     savePocket(Pocket(name = name))
                 }
             }
-            .setNegativeButton("Odustani", null)
+            .setNegativeButton(R.string.cancel, null)
             .show()
     }
 
     private fun showImportPocketDialog() {
         val editText = EditText(requireContext()).apply {
-            hint = "Zalijepite kod mape ovdje"
+            hint = "Paste folder code here"
         }
         AlertDialog.Builder(requireContext())
-            .setTitle("Uvezi cijelu mapu")
+            .setTitle("Import Entire Folder")
             .setView(editText)
-            .setPositiveButton("Uvezi") { _, _ ->
+            .setPositiveButton(R.string.import_action) { _, _ ->
                 val encoded = editText.text.toString().trim()
                 if (encoded.isNotBlank()) {
                     importPocket(encoded)
                 }
             }
-            .setNegativeButton("Odustani", null)
+            .setNegativeButton(R.string.cancel, null)
             .show()
     }
 
@@ -194,7 +147,7 @@ class PocketsFragment : Fragment() {
                         val pocketName = parts[0]
                         val pocketId = database.equationDao().insertPocket(Pocket(name = pocketName))
                         
-                        // Ostali dijelovi su jednadžbe u formatu "Naziv|Formula"
+                        // Remaining parts are equations in format "Name|Formula"
                         for (i in 1 until parts.size) {
                             val eqParts = parts[i].split("|")
                             if (eqParts.size == 2) {
@@ -205,13 +158,13 @@ class PocketsFragment : Fragment() {
                                 ))
                             }
                         }
-                        Toast.makeText(requireContext(), "Mapa '$pocketName' uspješno uvezena!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(requireContext(), "Folder '$pocketName' successfully imported!", Toast.LENGTH_SHORT).show()
                     }
                 } else {
-                    Toast.makeText(requireContext(), "Neispravan kôd mape!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), "Invalid folder code!", Toast.LENGTH_SHORT).show()
                 }
             } catch (e: Exception) {
-                Toast.makeText(requireContext(), "Greška pri uvozu mape!", Toast.LENGTH_SHORT).show()
+                Toast.makeText(requireContext(), "Error importing folder!", Toast.LENGTH_SHORT).show()
             }
         }
     }
@@ -223,7 +176,7 @@ class PocketsFragment : Fragment() {
     }
 
     private fun showOptionsDialog(pocket: Pocket) {
-        val options = arrayOf("Kopiraj cijelu mapu", "Obriši")
+        val options = arrayOf("Copy entire folder", "Delete")
         AlertDialog.Builder(requireContext())
             .setTitle(pocket.name)
             .setItems(options) { _, which ->
@@ -253,20 +206,20 @@ class PocketsFragment : Fragment() {
             val clip = ClipData.newPlainText("EquationPocket Folder", encoded)
             clipboard.setPrimaryClip(clip)
             
-            Toast.makeText(requireContext(), "Kôd mape kopiran!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(requireContext(), "Folder code copied!", Toast.LENGTH_SHORT).show()
         }
     }
 
     private fun confirmDelete(pocket: Pocket) {
         AlertDialog.Builder(requireContext())
-            .setTitle("Obriši mapu")
-            .setMessage("Želite li zaista obrisati mapu '${pocket.name}'?")
-            .setPositiveButton("Obriši") { _, _ ->
+            .setTitle("Delete Folder")
+            .setMessage("Are you sure you want to delete folder '${pocket.name}'?")
+            .setPositiveButton(R.string.delete) { _, _ ->
                 lifecycleScope.launch {
                     database.equationDao().deletePocket(pocket)
                 }
             }
-            .setNegativeButton("Odustani", null)
+            .setNegativeButton(R.string.cancel, null)
             .show()
     }
 
