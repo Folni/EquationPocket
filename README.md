@@ -2,7 +2,6 @@
 
 [![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com/)
 [![Kotlin](https://img.shields.io/badge/Language-Kotlin-purple.svg)](https://kotlinlang.org/)
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 **EquationPocket** is an advanced native Android application designed for STEM students, educators, and engineers to organize, evaluate, and plot mathematical equations efficiently. Powered by a Computer Algebra System (CAS) engine, real-time OCR camera scanning, and dynamic graph plotting, EquationPocket simplifies symbolic and numeric calculations on mobile devices.
 
@@ -94,7 +93,3 @@ EquationPocket is built following modern Android development best practices and 
 4. **Plot Graphs**: Perform multiple calculations with varying parameters, view calculation history, and click **Plot Graph** to visualize function relationships.
 
 ---
-
-## 📄 License
-
-This project is open-source and available under the [MIT License](LICENSE).
