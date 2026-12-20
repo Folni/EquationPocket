@@ -7,37 +7,37 @@
 
 ---
 
-## 🌟 Key Features
+##  Key Features
 
-- 📁 **Folder (Pocket) Management**
+-  **Folder (Pocket) Management**
   - Organize equations into custom categorized folders (e.g., Physics, Calculus, Linear Algebra).
   - Quick options to favorite, edit, copy, or share equations and entire folders via encoded strings.
 
-- 🧮 **Symbolic CAS Solver (Symja Engine)**
+-  **Symbolic CAS Solver (Symja Engine)**
   - Dynamic multi-variable equation evaluation.
   - Automatic identification of unknown variables.
   - Support for advanced calculus: **derivatives**, **integrals**, **limits**, and **summations**.
   - High-precision decimal evaluation and scientific notation toggling.
 
-- 📷 **OCR Camera Scanner (Google ML Kit + CameraX)**
+-  **OCR Camera Scanner (Google ML Kit + CameraX)**
   - Scan handwritten or printed mathematical expressions directly using the device camera.
   - Smart post-processing for exponent recognition (`x²`, `x³`) and equation formatting.
 
-- 📊 **Dynamic Function & History Graphing**
+-  **Dynamic Function & History Graphing**
   - Interactive line charts powered by MPAndroidChart.
   - Variable selection for X-axis plotting.
   - Support for linear and logarithmic scale representations.
   - Full calculation history tracking.
 
-- ⌨️ **Custom Scientific Math Keyboard**
+-  **Custom Scientific Math Keyboard**
   - In-app soft keyboard with dedicated tabs for digits, Greek symbols (`Δ`, `π`, `α`, `θ`, `Ω`), and advanced calculus operators (`D`, `∫`, `lim`, `Sum`).
 
-- 📖 **Built-in Formula Cheat Sheet**
+-  **Built-in Formula Cheat Sheet**
   - Quick reference guide for supported mathematical operators, functions, and syntax rules.
 
 ---
 
-## 🏗️ Architecture & Tech Stack
+##  Architecture & Tech Stack
 
 EquationPocket is built following modern Android development best practices and Clean Architecture principles.
 
@@ -52,7 +52,7 @@ EquationPocket is built following modern Android development best practices and 
 
 ---
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -85,7 +85,7 @@ EquationPocket is built following modern Android development best practices and 
 
 ---
 
-## 🛠️ Usage Guide
+##  Usage Guide
 
 1. **Create a Folder (Pocket)**: Click the `+` Floating Action Button on the main screen to create a new topic folder (e.g., *Physics 1*).
 2. **Add Equations**: Open a folder and add equations manually or using the custom math keyboard. Alternatively, click **Scan** to capture a printed formula via camera OCR.
